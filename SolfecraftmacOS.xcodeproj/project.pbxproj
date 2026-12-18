@@ -13,6 +13,9 @@
 		M10000042C00000100000001 /* ShortcutKeysMacViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000042C00000100000001 /* ShortcutKeysMacViews.swift */; };
 		M10000052C00000100000001 /* SolfecraftMacRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000052C00000100000001 /* SolfecraftMacRootView.swift */; };
 		M10000062C00000100000001 /* SolfecraftmacOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000062C00000100000001 /* SolfecraftmacOSApp.swift */; };
+		M10000082C00000100000001 /* GuidedLessonModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000102C00000100000001 /* GuidedLessonModels.swift */; };
+		M10000092C00000100000001 /* SolfecraftMacAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000112C00000100000001 /* SolfecraftMacAudioEngine.swift */; };
+		M10000102C00000100000001 /* LessonMacViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000122C00000100000001 /* LessonMacViews.swift */; };
 		M10000072C00000100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = M20000072C00000100000001 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
@@ -27,6 +30,9 @@
 		M20000072C00000100000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = SolfecraftmacOS/Resources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		M20000082C00000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = SolfecraftmacOS/Resources/Info.plist; sourceTree = "<group>"; };
 		M20000092C00000100000001 /* SolfecraftmacOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SolfecraftmacOS/Resources/SolfecraftmacOS.entitlements; sourceTree = "<group>"; };
+		M20000102C00000100000001 /* GuidedLessonModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftMacCore/Sources/SolfecraftMacCore/GuidedLessonModels.swift; sourceTree = "<group>"; };
+		M20000112C00000100000001 /* SolfecraftMacAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftmacOS/Sources/SolfecraftMacAudioEngine.swift; sourceTree = "<group>"; };
+		M20000122C00000100000001 /* LessonMacViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftmacOS/Sources/LessonMacViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +58,9 @@
 				M20000072C00000100000001 /* PrivacyInfo.xcprivacy */,
 				M20000082C00000100000001 /* Info.plist */,
 				M20000092C00000100000001 /* SolfecraftmacOS.entitlements */,
+				M20000102C00000100000001 /* GuidedLessonModels.swift */,
+				M20000112C00000100000001 /* SolfecraftMacAudioEngine.swift */,
+				M20000122C00000100000001 /* LessonMacViews.swift */,
 				M40000022C00000100000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -139,6 +148,9 @@
 				M10000042C00000100000001 /* ShortcutKeysMacViews.swift in Sources */,
 				M10000052C00000100000001 /* SolfecraftMacRootView.swift in Sources */,
 				M10000062C00000100000001 /* SolfecraftmacOSApp.swift in Sources */,
+				M10000082C00000100000001 /* GuidedLessonModels.swift in Sources */,
+				M10000092C00000100000001 /* SolfecraftMacAudioEngine.swift in Sources */,
+				M10000102C00000100000001 /* LessonMacViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

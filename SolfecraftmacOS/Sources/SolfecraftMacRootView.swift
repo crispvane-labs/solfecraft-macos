@@ -23,7 +23,7 @@ struct SolfecraftMacRootView: View {
                 case .path:
                     PathMacView(store: store)
                 case .lesson:
-                    LessonMacPlaceholderView(store: store)
+                    LessonMacView(store: store)
                 case .harmony:
                     HarmonyMacPlaceholderView(store: store)
                 case .tools:

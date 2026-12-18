@@ -56,4 +56,23 @@ final class SolfecraftMacCoreTests: XCTestCase {
         XCTAssertTrue(BooleanSearchEngine.matches(query: "metronome OR path", action: pathTab, assignedCombo: nil))
         XCTAssertFalse(BooleanSearchEngine.matches(query: "tab -path", action: pathTab, assignedCombo: nil))
     }
+
+    func testPianoFrequenciesAndGuidedScaleEvaluation() {
+        XCTAssertEqual(PianoKeySpec.byId("A4")!.frequencyHz(), 440.0, accuracy: 0.01)
+        XCTAssertEqual(PianoKeySpec.byId("C4")!.frequencyHz(), 261.63, accuracy: 0.05)
+
+        let lesson = GuidedScaleLesson.cMajor
+        XCTAssertFalse(GuidedLessonEvaluator.evaluate(lesson: lesson, currentStepIndex: 0, pressedKeyId: "G4").isCorrect)
+
+        var step = 0
+        var xp = 0
+        for item in lesson.steps {
+            let out = GuidedLessonEvaluator.evaluate(lesson: lesson, currentStepIndex: step, pressedKeyId: item.targetKeyId)
+            XCTAssertTrue(out.isCorrect)
+            step = out.nextStepIndex
+            xp += out.xpEarned
+        }
+        XCTAssertEqual(step, 8)
+        XCTAssertEqual(xp, 95)
+    }
 }
