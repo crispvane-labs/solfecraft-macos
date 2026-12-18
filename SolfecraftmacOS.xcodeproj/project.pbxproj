@@ -1,0 +1,241 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		M10000012C00000100000001 /* SolfecraftMacModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000012C00000100000001 /* SolfecraftMacModels.swift */; };
+		M10000022C00000100000001 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000022C00000100000001 /* DesignSystem.swift */; };
+		M10000032C00000100000001 /* SolfecraftMacStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000032C00000100000001 /* SolfecraftMacStore.swift */; };
+		M10000042C00000100000001 /* ShortcutKeysMacViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000042C00000100000001 /* ShortcutKeysMacViews.swift */; };
+		M10000052C00000100000001 /* SolfecraftMacRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000052C00000100000001 /* SolfecraftMacRootView.swift */; };
+		M10000062C00000100000001 /* SolfecraftmacOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000062C00000100000001 /* SolfecraftmacOSApp.swift */; };
+		M10000072C00000100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = M20000072C00000100000001 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		M20000002C00000100000001 /* SolfecraftmacOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SolfecraftmacOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		M20000012C00000100000001 /* SolfecraftMacModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftMacCore/Sources/SolfecraftMacCore/SolfecraftMacModels.swift; sourceTree = "<group>"; };
+		M20000022C00000100000001 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftmacOS/Sources/DesignSystem.swift; sourceTree = "<group>"; };
+		M20000032C00000100000001 /* SolfecraftMacStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftmacOS/Sources/SolfecraftMacStore.swift; sourceTree = "<group>"; };
+		M20000042C00000100000001 /* ShortcutKeysMacViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftmacOS/Sources/ShortcutKeysMacViews.swift; sourceTree = "<group>"; };
+		M20000052C00000100000001 /* SolfecraftMacRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftmacOS/Sources/SolfecraftMacRootView.swift; sourceTree = "<group>"; };
+		M20000062C00000100000001 /* SolfecraftmacOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftmacOS/Sources/SolfecraftmacOSApp.swift; sourceTree = "<group>"; };
+		M20000072C00000100000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = SolfecraftmacOS/Resources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		M20000082C00000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = SolfecraftmacOS/Resources/Info.plist; sourceTree = "<group>"; };
+		M20000092C00000100000001 /* SolfecraftmacOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SolfecraftmacOS/Resources/SolfecraftmacOS.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		M30000012C00000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		M40000012C00000100000001 = {
+			isa = PBXGroup;
+			children = (
+				M20000012C00000100000001 /* SolfecraftMacModels.swift */,
+				M20000022C00000100000001 /* DesignSystem.swift */,
+				M20000032C00000100000001 /* SolfecraftMacStore.swift */,
+				M20000042C00000100000001 /* ShortcutKeysMacViews.swift */,
+				M20000052C00000100000001 /* SolfecraftMacRootView.swift */,
+				M20000062C00000100000001 /* SolfecraftmacOSApp.swift */,
+				M20000072C00000100000001 /* PrivacyInfo.xcprivacy */,
+				M20000082C00000100000001 /* Info.plist */,
+				M20000092C00000100000001 /* SolfecraftmacOS.entitlements */,
+				M40000022C00000100000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		M40000022C00000100000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				M20000002C00000100000001 /* SolfecraftmacOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		M50000012C00000100000001 /* SolfecraftmacOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = M80000022C00000100000001 /* Build configuration list for PBXNativeTarget "SolfecraftmacOS" */;
+			buildPhases = (
+				M60000012C00000100000001 /* Sources */,
+				M30000012C00000100000001 /* Frameworks */,
+				M70000012C00000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SolfecraftmacOS;
+			productName = Solfecraft;
+			productReference = M20000002C00000100000001 /* SolfecraftmacOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		M90000012C00000100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					M50000012C00000100000001 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+				};
+			};
+			buildConfigurationList = M80000012C00000100000001 /* Build configuration list for PBXProject "SolfecraftmacOS" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = M40000012C00000100000001;
+			productRefGroup = M40000022C00000100000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				M50000012C00000100000001 /* SolfecraftmacOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		M70000012C00000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				M10000072C00000100000001 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		M60000012C00000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				M10000012C00000100000001 /* SolfecraftMacModels.swift in Sources */,
+				M10000022C00000100000001 /* DesignSystem.swift in Sources */,
+				M10000032C00000100000001 /* SolfecraftMacStore.swift in Sources */,
+				M10000042C00000100000001 /* ShortcutKeysMacViews.swift in Sources */,
+				M10000052C00000100000001 /* SolfecraftMacRootView.swift in Sources */,
+				M10000062C00000100000001 /* SolfecraftmacOSApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		MB1000012C00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		MB1000022C00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		MB2000012C00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SolfecraftmacOS/Resources/SolfecraftmacOS.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SolfecraftmacOS/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.solfecraft.musictheory.mac;
+				PRODUCT_NAME = Solfecraft;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG SOLFECRAFT_MAC_XCODE_APP";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		MB2000022C00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SolfecraftmacOS/Resources/SolfecraftmacOS.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SolfecraftmacOS/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.solfecraft.musictheory.mac;
+				PRODUCT_NAME = Solfecraft;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = SOLFECRAFT_MAC_XCODE_APP;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		M80000012C00000100000001 /* Build configuration list for PBXProject "SolfecraftmacOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				MB1000012C00000100000001 /* Debug */,
+				MB1000022C00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		M80000022C00000100000001 /* Build configuration list for PBXNativeTarget "SolfecraftmacOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				MB2000012C00000100000001 /* Debug */,
+				MB2000022C00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = M90000012C00000100000001 /* Project object */;
+}

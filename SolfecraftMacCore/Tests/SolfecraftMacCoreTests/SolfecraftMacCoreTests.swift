@@ -1,0 +1,59 @@
+import XCTest
+@testable import SolfecraftMacCore
+
+final class SolfecraftMacCoreTests: XCTestCase {
+
+    func testVanillaDefaultHasZeroAssignedShortcutKeys() {
+        XCTAssertTrue(ShortcutKeysEngine.defaultBindings.isEmpty)
+        XCTAssertNil(ShortcutKeysEngine.matchAction(bindings: ShortcutKeysEngine.defaultBindings, combo: "Alt+1"))
+        XCTAssertNil(ShortcutKeysEngine.matchAction(bindings: ShortcutKeysEngine.defaultBindings, combo: "Esc"))
+    }
+
+    func testShortcutActionsAreStrictlyAlphabeticalAndCoverAllAreas() {
+        let alpha = ShortcutAction.alphabetical
+        XCTAssertEqual(alpha.count, 24)
+        let labels = alpha.map(\.label)
+        let sorted = labels.sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+        XCTAssertEqual(labels, sorted)
+        XCTAssertEqual(Set(alpha.map(\.area)), Set(ShortcutArea.allCases))
+    }
+
+    func testMacOSHelpMenuIsAlphabeticalAndExcludesAbout() {
+        let topics = HelpMenuTopic.alphabetical
+        let titles = topics.map(\.title)
+        let sorted = titles.sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+        XCTAssertEqual(titles, sorted)
+        XCTAssertFalse(titles.contains { $0.localizedCaseInsensitiveContains("about") })
+        XCTAssertTrue(titles.contains("Shortcut Keys"))
+    }
+
+    func testNormalizeComboAssignConflictAndCodecRoundTrip() {
+        XCTAssertEqual(ShortcutKeysEngine.normalizeCombo("shift + ctrl + m"), "Ctrl+Shift+M")
+        XCTAssertNil(ShortcutKeysEngine.normalizeCombo("Ctrl+Alt"))
+        XCTAssertNil(ShortcutKeysEngine.normalizeCombo("Ctrl+;DROP TABLE"))
+
+        var bindings = ShortcutKeysEngine.defaultBindings
+        bindings = ShortcutKeysEngine.assignBinding(current: bindings, actionId: "path_tab", rawCombo: "alt+1")
+        XCTAssertEqual(ShortcutKeysEngine.findConflict(current: bindings, actionId: "lesson_tab", rawCombo: "ALT+1")?.id, "path_tab")
+
+        bindings = ShortcutKeysEngine.assignBinding(current: bindings, actionId: "lesson_tab", rawCombo: "Alt+1")
+        XCTAssertNil(bindings["path_tab"])
+        XCTAssertEqual(bindings["lesson_tab"], "Alt+1")
+
+        let encoded = ShortcutKeysEngine.encode(bindings)
+        XCTAssertEqual(ShortcutKeysEngine.decode(encoded), bindings)
+
+        bindings = ShortcutKeysEngine.assignBinding(current: bindings, actionId: "lesson_tab", rawCombo: nil)
+        XCTAssertTrue(bindings.isEmpty)
+    }
+
+    func testBooleanSearchOperators() {
+        let metronome = ShortcutAction.fromId("metronome_toggle")!
+        let pathTab = ShortcutAction.fromId("path_tab")!
+
+        XCTAssertTrue(BooleanSearchEngine.matches(query: "area:audio AND metronome", action: metronome, assignedCombo: "Ctrl+M"))
+        XCTAssertFalse(BooleanSearchEngine.matches(query: "area:audio AND NOT metronome", action: metronome, assignedCombo: "Ctrl+M"))
+        XCTAssertTrue(BooleanSearchEngine.matches(query: "metronome OR path", action: pathTab, assignedCombo: nil))
+        XCTAssertFalse(BooleanSearchEngine.matches(query: "tab -path", action: pathTab, assignedCombo: nil))
+    }
+}
