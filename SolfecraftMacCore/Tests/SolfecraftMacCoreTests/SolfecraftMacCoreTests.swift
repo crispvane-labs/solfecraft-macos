@@ -75,4 +75,18 @@ final class SolfecraftMacCoreTests: XCTestCase {
         XCTAssertEqual(step, 8)
         XCTAssertEqual(xp, 95)
     }
+
+    func testEarTrainingQuestionsAndAccuracy() {
+        for seed in 0..<8 {
+            let intervalQ = EarTrainingGenerator.makeQuestion(mode: .intervals, seed: seed)
+            XCTAssertEqual(intervalQ.options.count, 4)
+            XCTAssertEqual(Set(intervalQ.options.map(\.id)).count, 4)
+            XCTAssertTrue(intervalQ.options.contains { $0.id == intervalQ.correctOptionId })
+
+            let triadQ = EarTrainingGenerator.makeQuestion(mode: .triads, seed: seed)
+            XCTAssertEqual(triadQ.options.count, 4)
+            XCTAssertEqual(triadQ.midiNotes.count, 3)
+        }
+        XCTAssertEqual(EarTrainingGenerator.accuracyPercent(correct: 3, total: 4), 75)
+    }
 }
