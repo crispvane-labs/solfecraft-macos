@@ -17,10 +17,15 @@ final class SolfecraftMacStore {
         static let activeLessonId = "solfecraft.mac.active_lesson_id_v1"
         static let earCorrect = "solfecraft.mac.ear_correct_v1"
         static let earTotal = "solfecraft.mac.ear_total_v1"
+        static let metronomeBpm = "solfecraft.mac.metronome_bpm_v1"
+        static let metronomeTimeSig = "solfecraft.mac.metronome_time_sig_v1"
+        static let concertA4Hz = "solfecraft.mac.concert_a4_hz_v1"
     }
 
     private let defaults: UserDefaults
     private let audioEngine = SolfecraftMacAudioEngine()
+    private var metronomeTask: Task<Void, Never>?
+    private var tapTimestampsSec: [Double] = []
 
     var selectedSection: SolfecraftSection = .path
     var appearanceMode: AppAppearanceMode {
@@ -64,6 +69,17 @@ final class SolfecraftMacStore {
     var earQuestionAnswered: Bool = false
     var earFeedbackMessage: String?
     var earFeedbackIsError: Bool = false
+    var metronomeRunning: Bool = false
+    var metronomeBeat: Int = 0
+    var metronomeBpm: Int {
+        didSet { defaults.set(metronomeBpm, forKey: StorageKey.metronomeBpm) }
+    }
+    var metronomeTimeSignature: MetronomeTimeSignature {
+        didSet { defaults.set(metronomeTimeSignature.rawValue, forKey: StorageKey.metronomeTimeSig) }
+    }
+    var concertA4Hz: Int {
+        didSet { defaults.set(concertA4Hz, forKey: StorageKey.concertA4Hz) }
+    }
     var showShortcutGuideSheet: Bool = false
     var activeHelpTopic: HelpMenuTopic?
     var showAboutSheet: Bool = false
@@ -84,7 +100,77 @@ final class SolfecraftMacStore {
         self.activeLessonId = defaults.string(forKey: StorageKey.activeLessonId) ?? GuidedScaleLesson.cMajor.id
         self.earCorrect = defaults.integer(forKey: StorageKey.earCorrect)
         self.earTotal = defaults.integer(forKey: StorageKey.earTotal)
+        let savedBpm = defaults.integer(forKey: StorageKey.metronomeBpm)
+        self.metronomeBpm = savedBpm == 0 ? MetronomeEngineLogic.defaultBpm : MetronomeEngineLogic.clampBpm(savedBpm)
+        let rawSig = defaults.string(forKey: StorageKey.metronomeTimeSig)
+        self.metronomeTimeSignature = rawSig.flatMap(MetronomeTimeSignature.init(rawValue:)) ?? .fourFour
+        let savedA4 = defaults.integer(forKey: StorageKey.concertA4Hz)
+        self.concertA4Hz = savedA4 == 0 ? ConcertTuningLogic.defaultA4Hz : ConcertTuningLogic.clampA4Hz(savedA4)
         applyWindowAppearance()
+    }
+
+    func setMetronomeBpm(_ bpm: Int) {
+        metronomeBpm = MetronomeEngineLogic.clampBpm(bpm)
+    }
+
+    func setMetronomeTimeSignature(_ sig: MetronomeTimeSignature) {
+        metronomeTimeSignature = sig
+        metronomeBeat = 0
+    }
+
+    func setConcertA4Hz(_ hz: Int) {
+        concertA4Hz = ConcertTuningLogic.clampA4Hz(hz)
+    }
+
+    func playConcertA4Reference() {
+        audioEngine.playFrequency(Double(concertA4Hz), durationSec: 1.1, soundEnabled: soundEnabled)
+    }
+
+    func registerTapTempo() {
+        let now = Date().timeIntervalSinceReferenceDate
+        if let last = tapTimestampsSec.last, (now - last) > MetronomeEngineLogic.maxTapGapSeconds {
+            tapTimestampsSec.removeAll()
+        }
+        tapTimestampsSec.append(now)
+        if tapTimestampsSec.count > 6 {
+            tapTimestampsSec.removeFirst(tapTimestampsSec.count - 6)
+        }
+        if let computed = MetronomeEngineLogic.computeTapTempoBpm(timestampsSec: tapTimestampsSec) {
+            metronomeBpm = computed
+        }
+    }
+
+    func toggleMetronome() {
+        if metronomeRunning {
+            stopMetronome()
+        } else {
+            startMetronome()
+        }
+    }
+
+    private func startMetronome() {
+        stopMetronome()
+        metronomeRunning = true
+        metronomeBeat = 0
+        metronomeTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                guard let self, self.metronomeRunning else { break }
+                let beat = self.metronomeBeat
+                self.audioEngine.playMetronomeClick(accented: beat == 0, soundEnabled: self.soundEnabled)
+                let delayNs = MetronomeEngineLogic.beatIntervalNanoseconds(bpm: self.metronomeBpm)
+                try? await Task.sleep(nanoseconds: delayNs)
+                if Task.isCancelled || !self.metronomeRunning { break }
+                let beatsCount = self.metronomeTimeSignature.beatsPerMeasure
+                self.metronomeBeat = (beat + 1) % max(1, beatsCount)
+            }
+        }
+    }
+
+    func stopMetronome() {
+        metronomeRunning = false
+        metronomeTask?.cancel()
+        metronomeTask = nil
+        metronomeBeat = 0
     }
 
     var activeEarQuestion: EarQuestion {
@@ -238,11 +324,24 @@ final class SolfecraftMacStore {
             showShortcutGuideSheet = true
         case "sound_mute_toggle":
             soundEnabled.toggle()
-            if !soundEnabled { audioEngine.stopAll() }
+            if !soundEnabled {
+                stopMetronome()
+                audioEngine.stopAll()
+            }
             lastStatusMessage = soundEnabled ? "Audio enabled" : "Audio muted"
         case "stop_all_audio":
+            stopMetronome()
             audioEngine.stopAll()
             lastStatusMessage = "Stopped all active audio"
+        case "metronome_toggle":
+            toggleMetronome()
+            lastStatusMessage = metronomeRunning ? "Metronome started" : "Metronome stopped"
+        case "metronome_tap_tempo":
+            registerTapTempo()
+            lastStatusMessage = "Tap Tempo: \(metronomeBpm) BPM"
+        case "concert_a4_tone":
+            playConcertA4Reference()
+            lastStatusMessage = "Auditioned Concert A4 (\(concertA4Hz) Hz)"
         default:
             selectedSection = action.targetSection
             lastStatusMessage = "Opened \(action.label)"

@@ -18,6 +18,8 @@
 		M10000102C00000100000001 /* LessonMacViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000122C00000100000001 /* LessonMacViews.swift */; };
 		M10000112C00000100000001 /* EarTrainingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000132C00000100000001 /* EarTrainingModels.swift */; };
 		M10000122C00000100000001 /* HarmonyMacViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000142C00000100000001 /* HarmonyMacViews.swift */; };
+		M10000132C00000100000001 /* MetronomeTuningModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000152C00000100000001 /* MetronomeTuningModels.swift */; };
+		M10000142C00000100000001 /* ToolsMetronomeMacCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = M20000162C00000100000001 /* ToolsMetronomeMacCard.swift */; };
 		M10000072C00000100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = M20000072C00000100000001 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
@@ -37,6 +39,8 @@
 		M20000122C00000100000001 /* LessonMacViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftmacOS/Sources/LessonMacViews.swift; sourceTree = "<group>"; };
 		M20000132C00000100000001 /* EarTrainingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftMacCore/Sources/SolfecraftMacCore/EarTrainingModels.swift; sourceTree = "<group>"; };
 		M20000142C00000100000001 /* HarmonyMacViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftmacOS/Sources/HarmonyMacViews.swift; sourceTree = "<group>"; };
+		M20000152C00000100000001 /* MetronomeTuningModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftMacCore/Sources/SolfecraftMacCore/MetronomeTuningModels.swift; sourceTree = "<group>"; };
+		M20000162C00000100000001 /* ToolsMetronomeMacCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolfecraftmacOS/Sources/ToolsMetronomeMacCard.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,6 +71,8 @@
 				M20000122C00000100000001 /* LessonMacViews.swift */,
 				M20000132C00000100000001 /* EarTrainingModels.swift */,
 				M20000142C00000100000001 /* HarmonyMacViews.swift */,
+				M20000152C00000100000001 /* MetronomeTuningModels.swift */,
+				M20000162C00000100000001 /* ToolsMetronomeMacCard.swift */,
 				M40000022C00000100000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -159,6 +165,8 @@
 				M10000102C00000100000001 /* LessonMacViews.swift in Sources */,
 				M10000112C00000100000001 /* EarTrainingModels.swift in Sources */,
 				M10000122C00000100000001 /* HarmonyMacViews.swift in Sources */,
+				M10000132C00000100000001 /* MetronomeTuningModels.swift in Sources */,
+				M10000142C00000100000001 /* ToolsMetronomeMacCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

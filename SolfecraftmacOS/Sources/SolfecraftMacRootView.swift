@@ -151,6 +151,8 @@ struct ToolsSettingsMacView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                ToolsMetronomeAndTunerMacCard(store: store)
+
                 VStack(alignment: .leading, spacing: 10) {
                     Label("Switch Light/Dark modes", systemImage: "circle.lefthalf.filled")
                         .font(.headline)

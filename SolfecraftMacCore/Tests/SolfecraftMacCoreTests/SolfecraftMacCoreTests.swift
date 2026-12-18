@@ -89,4 +89,14 @@ final class SolfecraftMacCoreTests: XCTestCase {
         }
         XCTAssertEqual(EarTrainingGenerator.accuracyPercent(correct: 3, total: 4), 75)
     }
+
+    func testMetronomeTapTempoAndConcertA4Bounds() {
+        XCTAssertEqual(MetronomeEngineLogic.clampBpm(20), 40)
+        XCTAssertEqual(MetronomeEngineLogic.clampBpm(300), 220)
+        XCTAssertEqual(MetronomeEngineLogic.beatIntervalNanoseconds(bpm: 120), 500_000_000)
+        XCTAssertEqual(MetronomeEngineLogic.computeTapTempoBpm(timestampsSec: [1.0, 1.5, 2.0, 2.5]), 120)
+        XCTAssertNil(MetronomeEngineLogic.computeTapTempoBpm(timestampsSec: [1.0, 5.0]))
+        XCTAssertEqual(ConcertTuningLogic.clampA4Hz(400), 415)
+        XCTAssertEqual(ConcertTuningLogic.clampA4Hz(460), 444)
+    }
 }
